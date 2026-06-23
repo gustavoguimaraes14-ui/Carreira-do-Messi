@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flashcards - Carreira do Messi Completa</title>
+    <style>
+        /* Reset e Configurações Gerais */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background-color: #121214;
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 40px 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        header h1 {
+            font-size: 2.8rem;
+            color: #74ACDF; /* Azul Argentina */
+            text-shadow: 0 0 10px rgba(116, 172, 223, 0.5);
+            margin-bottom: 5px;
+            letter-spacing: 2px;
+        }
+
+        header p {
+            color: #f1c40f; /* Dourado */
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        /* Container dos Flashcards (Grid para organizar melhor os 6 cards) */
+        .mural-flashcards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            width: 100%;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* Estrutura 3D do Card */
+        .card-container {
+            height: 380px;
+            perspective: 1000px; /* Ativa o efeito de profundidade 3D */
+        }
+
+        .card-interno {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d; /* Mantém as faces em camadas 3D */
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+
+        /* Giro ao passar o mouse */
+        .card-container:hover .card-interno {
+            transform: rotateY(180deg);
+        }
+
+        /* Estilização Comum das Faces (Frente e Verso) */
+        .card-frente, .card-verso {
+            width: 100%;
+            height: 100%;
+            position: absolute; /* Sobrepõe as duas faces */
+            top: 0;
+            left: 0;
+            backface-visibility: hidden; /* Esconde a face que está de costas */
+            border-radius: 16px;
+            border: 3px solid #74ACDF;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Estilo da Frente */
+        .card-frente {
+            background: linear-gradient(135deg, #1e272e, #2f3640);
+        }
+
+        .card-frente .categoria {
+            font-size: 0.8rem;
+            color: #74ACDF;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .card-frente .marcador {
+            font-size: 3.5rem;
+            color: #ffffff;
+            font-weight: bold;
+            margin-bottom: 15px;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+        }
+
+        .card-frente h3 {
+            font-size: 1.3rem;
+            color: #ffffff;
+            line-height: 1.4;
+        }
+
+        .card-frente .dica {
+            margin-top: 20px;
+            font-size: 0.8rem;
+            color: #f1c40f;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Estilo do Verso (Começa virado) */
+        .card-verso {
+            background: linear-gradient(135deg, #74ACDF, #ffffff);
+            color: #121214;
+            border-color: #f1c40f;
+            transform: rotateY(180deg); /* Prepara o verso para o giro */
+        }
+
+        .card-verso h3 {
+            font-size: 1.4rem;
+            margin-bottom: 12px;
+            color: #0b2f52;
+            font-weight: bold;
+        }
+
+        .card-verso p {
+            font-size: 1rem;
+            line-height: 1.6;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>LIONEL MESSI: A TRAJETÓRIA</h1>
+        <p>✨ Explore a história completa do maior de todos os tempos de ponta a ponta ✨</p>
+    </header>
+
+    <main class="mural-flashcards">
+
+        <div class="card-container">
+            <div class="card-interno">
+                <div class="card-frente">
+                    <div class="categoria">Origem</div>
+                    <div class="marcador">Rosário</div>
+                    <h3>O início de tudo e o guardanapo</h3>
+                    <div class="dica">Ver história</div>
+                </div>
+                <div class="card-verso">
+                    <h3>De Rosário para o Mundo 🇦🇷</h3>
+                    <p>Diagnosticado com problemas de crescimento na infância, o Newell's Old Boys não pôde pagar seu tratamento. O Barcelona apostou no garoto, assinando seu primeiro contrato em um guardanapo de papel.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-container">
+            <div class="card-interno">
+                <div class="card-frente">
+                    <div class="categoria">Clube</div>
+                    <div class="marcador">672</div>
+                    <h3>Gols oficiais marcados pelo Barcelona</h3>
+                    <div class="dica">Ver conquistas</div>
+                </div>
+                <div class="card-verso">
+                    <h3>A Era de Ouro na Espanha 🔵🔴</h3>
+                    <p>Tornou-se o maior pontuador da história do clube. Lá, conquistou 10 campeonatos espanhóis, 7 Copas do Rei e 4 taças da UEFA Champions League.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-container">
+            <div class="card-interno">
+                <div class="card-frente">
+                    <div class="categoria">Prêmios</div>
+                    <div class="marcador">08</div>
+                    <h3>Troféus da Bola de Ouro acumulados</h3>
+                    <div class="dica">Ver recorde</div>
+                </div>
+                <div class="card-verso">
+                    <h3>Rei da Bola de Ouro 👑</h3>
+                    <p>É o jogador que mais vezes venceu o prêmio de melhor do mundo na história da France Football, isolando-se no topo do ranking mundial do futebol.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-container">
+            <div class="card-interno">
+                <div class="card-frente">
+                    <div class="categoria">Seleção</div>
+                    <div class="marcador">2021</div>
+                    <h3>O primeiro grande título na seleção principal</h3>
+                    <div class="dica">Ver final</div>
+                </div>
+                <div class="card-verso">
+                    <h3>Fim do Jejum 🏆</h3>
+                    <p>Após bater na trave em finais anteriores, Messi ergueu a Copa América de 2021 em pleno Maracanã contra o Brasil, tirando a Argentina de uma fila de 28 anos sem conquistas.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-container">
+            <div class="card-interno">
+                <div class="card-frente">
+                    <div class="categoria">Glória Máxima</div>
+                    <div class="marcador">Catar</div>
+                    <h3>A consagração definitiva como Campeão</h3>
+                    <div class="dica">Ver detalhes</div>
+                </div>
+                <div class="card-verso">
+                    <h3>Dono do Mundo 🌟</h3>
+                    <p>Em 2022, realizou seu maior sonho ao vencer a Copa do Mundo FIFA no Catar. Marcou gols em todas as fases eliminatórias e foi eleito o melhor jogador do torneio.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-container">
+            <div class="card-interno">
+                <div class="card-frente">
+                    <div class="categoria">Atualidade</div>
+                    <div class="marcador">MLS</div>
+                    <h3>A transferência para o futebol norte-americano</h3>
+                    <div class="dica">Ver clube</div>
+                </div>
+                <div class="card-verso">
+                    <h3>Inter Miami 🦩</h3>
+                    <p>Depois de uma passagem pelo PSG, Messi revolucionou o futebol dos EUA ao assinar com o Inter Miami, trazendo recordes de audiência, títulos inéditos para o clube e expandindo sua marca global.</p>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+</body>
+</html>
